@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Browser-based 3D same-device soccer game (Dream League Soccer-inspired) with offline-first gameplay, simplified scope for Three.js, featuring AI matches, basic team management, career/tournaments, customization, and smooth mid-range performance.",
+  "architectural_notes": [
+    "Target platform: browser-based web app using React + Three.js (not native mobile).",
+    "Multiplayer requirement changed to same-device (no local Wi‑Fi/Bluetooth).",
+    "Offline-first: core gameplay should work without internet access."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Soccer game logo in a modern sporty style (pocket-pitch-logo.dim_512x512.png)\n- Stadium/pitch themed home screen background illustration (home-stadium-bg.dim_1920x1080.png)\n- Set of 6 flat UI icons (home, play, career, team, customize, settings) in a consistent style (ui-icons-set.dim_1024x1024.png)\n- Seamless grass pitch texture (pitch-grass-texture.dim_1024x1024.png)\n- Set of 4 simple kit pattern swatches (stripes, hoops, diagonal, solid) (kit-patterns.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-core-game-loop-for-a-browser-based-3d-soccer-match-that-supports-same-device-play-2-players-on-one-device-with-intuitive-keyboard-controls-and-a-simple-in-game-hud-score-time-pause",
+      "title": "Create the core game loop for a browser-based 3D soccer match that supports same-device play (2 players on one device) with intuitive keyboard controls and a simple in-game HUD (score, time, pause).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-simplified-3d-soccer-field-ball-and-player-rendering-using-three-js-via-react-three-fiber-with-smooth-camera-behavior-suitable-for-mid-range-devices",
+      "title": "Implement a simplified 3D soccer field, ball, and player rendering using Three.js via React Three Fiber, with smooth camera behavior suitable for mid-range devices.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-an-ai-opponent-option-for-single-player-matches-including-adjustable-difficulty-levels-that-affect-reaction-speed-positioning-and-shooting-behavior",
+      "title": "Provide an AI opponent option for single-player matches, including adjustable difficulty levels that affect reaction speed, positioning, and shooting behavior.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-offline-first-shell-so-the-game-can-load-and-be-playable-without-an-active-internet-connection-after-the-first-successful-load-including-caching-of-required-static-assets",
+      "title": "Build an offline-first shell so the game can load and be playable without an active internet connection after the first successful load, including caching of required static assets.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-main-ui-menus-in-english-home-quick-match-pvp-same-device-and-vs-ai-career-team-management-customization-settings-and-an-in-game-pause-menu",
+      "title": "Create the main UI menus in English: Home, Quick Match (PvP same-device and vs AI), Career, Team Management, Customization, Settings, and an in-game pause menu.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-team-management-features-locally-offline-squad-list-with-player-roles-basic-formations-player-transfers-buy-sell-from-a-generated-pool-training-that-improves-stats-and-persistent-saving-of-changes",
+      "title": "Implement Team Management features locally (offline): squad list with player roles, basic formations, player transfers (buy/sell from a generated pool), training that improves stats, and persistent saving of changes.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simplified-career-mode-with-a-season-structure-leagues-tournaments-that-schedules-matches-tracks-standings-results-and-persists-progress-offline",
+      "title": "Add a simplified Career mode with a season structure (leagues/tournaments) that schedules matches, tracks standings/results, and persists progress offline.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-customization-for-kits-and-a-simple-stadium-pitch-presentation-e-g-color-themes-kit-colors-pattern-presets-with-changes-reflected-in-matches-and-persisted-offline",
+      "title": "Add customization for kits and a simple stadium/pitch presentation (e.g., color themes, kit colors/pattern presets), with changes reflected in matches and persisted offline.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-audio-basic-sound-effects-kick-whistle-goal-background-music-toggle-volume-and-lightweight-commentary-style-callouts-text-or-audio-stingers-suitable-for-offline-play",
+      "title": "Add audio: basic sound effects (kick, whistle, goal), background music toggle/volume, and lightweight commentary-style callouts (text or audio stingers) suitable for offline play.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-coherent-visual-theme-for-the-entire-ui-colors-typography-component-styling-appropriate-for-a-soccer-game-and-apply-it-consistently-across-all-screens",
+      "title": "Establish a coherent visual theme for the entire UI (colors, typography, component styling) appropriate for a soccer game and apply it consistently across all screens.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-the-required-static-image-assets-in-the-frontend-stored-under-frontend-public-assets-generated-and-use-them-in-the-ui-where-appropriate-e-g-home-screen-background-logo-simple-ui-icons",
+      "title": "Generate and include the required static image assets in the frontend, stored under frontend/public/assets/generated, and use them in the UI where appropriate (e.g., home screen background, logo, simple UI icons).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a browser-based 3D same-device soccer game (offline-first) inspired by Dream League Soccer, with simplified realistic graphics/physics, AI opponents with difficulty, career/tournaments, team management (transfers/training/formations), player stats/upgrades, customizable kits/stadiums, UI menus, and audio/commentary.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add basic soccer gameplay rules and physics appropriate for a simplified offline game: ball movement, collisions, shooting/passing, goal detection, and simple out-of-bounds handling.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "Pocket Pitch",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

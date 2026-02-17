@@ -1,0 +1,552 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Pocket Pitch (Offline-first browser-based 3D same-device soccer game)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement the core 3D match game loop with same-device 2-player keyboard controls, HUD, pause/resume, and match flow (kickoff→play→end screen).",
+      "acceptanceCriteria": [
+        "A user can start a match and play as Player 1 vs Player 2 on the same device using distinct control schemes.",
+        "Match includes kickoff, scoring, match timer, and an end-of-match screen.",
+        "Pause/resume works and does not break physics or input state.",
+        "HUD shows score and time continuously during play."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and routing/wiring to the required screens (Home, Quick Match, Career, Team Management, Customization, Settings) and route into the in-game match view. Use shadcn-ui layout primitives (e.g., navigation, buttons, dialogs) to keep UI consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/QuickMatchPage.tsx",
+          "operation": "create",
+          "description": "Implement Quick Match setup UI (same-device PvP vs Human/AI) and match length selection, then start a match with the selected configuration. Use shadcn-ui form controls (select/radio, sliders, buttons). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/MatchView.tsx",
+          "operation": "create",
+          "description": "Create the match container view that hosts the 3D scene, binds keyboard inputs for Player 1 and Player 2, orchestrates the game loop state machine (kickoff, in-play, goal, end), and coordinates pause/resume."
+        },
+        {
+          "path": "frontend/src/game/state/matchState.ts",
+          "operation": "create",
+          "description": "Add match state management (timer, score, kickoff resets, pause state, end-of-match conditions) designed to be deterministic and offline-friendly."
+        },
+        {
+          "path": "frontend/src/game/input/keyboardControls.ts",
+          "operation": "create",
+          "description": "Implement distinct keyboard control schemes for Player 1 and Player 2 (movement, sprint, shoot/pass, tackle/interaction) with robust key state handling across pause/resume."
+        },
+        {
+          "path": "frontend/src/game/ui/HUD.tsx",
+          "operation": "create",
+          "description": "Implement in-game HUD (score, match time, pause indicator) displayed continuously during play. Use shadcn-ui typography/badges where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ui/MatchEndScreen.tsx",
+          "operation": "create",
+          "description": "Implement end-of-match screen with final score, basic summary, and actions (Restart, Exit to Main Menu). Use shadcn-ui dialog/card components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ui/PauseMenu.tsx",
+          "operation": "create",
+          "description": "Create an in-game pause menu overlay (Resume, Restart, Settings shortcut, Exit to Main Menu) and wire it to match pause/resume without breaking input/physics. Use shadcn-ui dialog/menu components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Render a simplified 3D pitch, goals, ball, and player avatars using React Three Fiber with a smooth, performance-friendly camera.",
+      "acceptanceCriteria": [
+        "The scene renders a pitch, goals, ball, and player avatars in 3D.",
+        "Camera follows gameplay (e.g., broadcast-style or behind-team) with smooth interpolation and no severe jitter.",
+        "The game maintains stable performance on typical laptops (no obvious frame stutter during normal play)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "create",
+          "description": "Add/ensure frontend dependencies required for 3D rendering with Three.js via React Three Fiber (and any lightweight helpers) and keep build scripts compatible with the existing template."
+        },
+        {
+          "path": "frontend/src/game/scene/MatchScene.tsx",
+          "operation": "create",
+          "description": "Create the React Three Fiber Canvas scene containing pitch, lines, goals, ball, and player avatars; expose props/state hooks used by the match loop."
+        },
+        {
+          "path": "frontend/src/game/scene/Pitch.tsx",
+          "operation": "create",
+          "description": "Implement the pitch geometry/materials, including use of the generated grass texture for a simple but cohesive look; reference frontend/public/assets/generated/pitch-grass-texture.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/game/scene/Goals.tsx",
+          "operation": "create",
+          "description": "Implement simplified goal frames/nets and their transforms aligned to the pitch."
+        },
+        {
+          "path": "frontend/src/game/scene/PlayerAvatar.tsx",
+          "operation": "create",
+          "description": "Implement a simple player avatar mesh with kit coloration support (primary/secondary colors) and optional pattern overlay driven by customization state."
+        },
+        {
+          "path": "frontend/src/game/scene/Ball.tsx",
+          "operation": "create",
+          "description": "Implement the ball mesh and render-time smoothing hooks (e.g., interpolation) if needed to reduce jitter."
+        },
+        {
+          "path": "frontend/src/game/camera/useMatchCamera.ts",
+          "operation": "create",
+          "description": "Implement a smooth-follow camera behavior (broadcast-style or behind-team) using interpolation and clamped angles/distances to reduce jitter and support mid-range devices."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add simplified soccer physics and rules: ball movement, collisions, shooting/passing, goal detection, and out-of-bounds resets.",
+      "acceptanceCriteria": [
+        "Ball responds to kicks/shots with tunable power and direction.",
+        "Collisions between ball, players, and pitch boundaries behave consistently (no frequent tunneling or stuck states).",
+        "Goals are detected reliably and restart play from kickoff.",
+        "Out-of-bounds triggers a simple reset (e.g., place ball at nearest valid spot) without breaking the match."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/game/physics/physicsWorld.ts",
+          "operation": "create",
+          "description": "Create a simplified physics integration layer for the match (rigid bodies, colliders, timestep handling) suitable for browser play and stable collision behavior."
+        },
+        {
+          "path": "frontend/src/game/physics/kicking.ts",
+          "operation": "create",
+          "description": "Implement kick/pass/shoot impulse logic with tunable power curves and directional control derived from player input and orientation."
+        },
+        {
+          "path": "frontend/src/game/rules/goalDetection.ts",
+          "operation": "create",
+          "description": "Implement reliable goal detection against defined goal volumes and trigger match state transitions (score increment, reset to kickoff)."
+        },
+        {
+          "path": "frontend/src/game/rules/outOfBounds.ts",
+          "operation": "create",
+          "description": "Implement out-of-bounds detection and a simple recovery/reset behavior that places the ball back to a valid position without breaking the match."
+        },
+        {
+          "path": "frontend/src/game/state/matchState.ts",
+          "operation": "modify",
+          "description": "Wire physics/rules events (kick, collisions, goal, out-of-bounds) into match flow (kickoff resets, score updates, timer behavior) while keeping pause/resume safe."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a single-player option with an AI opponent and at least 3 difficulty levels affecting reaction speed, positioning, and shooting decisions.",
+      "acceptanceCriteria": [
+        "Match setup allows selecting Human vs AI and choosing difficulty (at least 3 levels).",
+        "AI attempts to defend, chase the ball, and shoot toward goal with difficulty noticeably changing behavior.",
+        "User can play a full match vs AI without soft-locks."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/game/ai/types.ts",
+          "operation": "create",
+          "description": "Define AI configuration types (difficulty levels, tunable parameters like reaction delay, max speed, aggressiveness) used across gameplay."
+        },
+        {
+          "path": "frontend/src/game/ai/aiController.ts",
+          "operation": "create",
+          "description": "Implement AI control logic that selects actions (chase, defend, position, shoot/clear) and emits the same control intents used by a human player."
+        },
+        {
+          "path": "frontend/src/game/ai/behaviors.ts",
+          "operation": "create",
+          "description": "Implement core behaviors (ball pursuit, goal defense, spacing/positioning, shooting selection) and modulate them by difficulty."
+        },
+        {
+          "path": "frontend/src/pages/QuickMatchPage.tsx",
+          "operation": "modify",
+          "description": "Add Human vs AI mode selection and difficulty selector (minimum 3 levels) and pass this configuration into the match start flow. Use shadcn-ui form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/MatchView.tsx",
+          "operation": "modify",
+          "description": "When configured for single-player, wire the AI controller to Player 2 controls and ensure pause/resume and restarts properly reset AI state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement an offline-first shell that caches required static assets so the game loads and remains playable offline after first load.",
+      "acceptanceCriteria": [
+        "After opening the app once online, the app can be re-opened with network disconnected and still reaches the main menu and can start a match.",
+        "Core assets needed to play (UI, models/geometries, textures, audio) are available offline after first load.",
+        "If a network request fails while offline, the UI does not break and continues to function."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/vite.config.ts",
+          "operation": "create",
+          "description": "Configure the build to support an offline-first service worker and precaching of required static assets for gameplay (UI, generated images, audio)."
+        },
+        {
+          "path": "frontend/src/sw/registerServiceWorker.ts",
+          "operation": "create",
+          "description": "Add a small service worker registration helper and safe update behavior so the app remains functional offline after first successful load."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Register the offline-first service worker on app startup and ensure registration failures do not break the UI."
+        },
+        {
+          "path": "frontend/public/manifest.webmanifest",
+          "operation": "create",
+          "description": "Add a web manifest suitable for offline-first installation-like behavior and consistent app identity (name, theme colors, icons)."
+        },
+        {
+          "path": "frontend/src/lib/offline.ts",
+          "operation": "create",
+          "description": "Add small utilities to detect offline/online state and provide UI-safe fallbacks for any failed network requests (without requiring internet for core gameplay)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build English UI menus: Home, Quick Match, Career, Team Management, Customization, Settings, and an in-game pause menu.",
+      "acceptanceCriteria": [
+        "Main navigation includes the listed sections and is usable on common viewport sizes.",
+        "Quick Match includes configuration options (mode selection, difficulty when applicable, match length).",
+        "In-game pause menu includes Resume, Restart, Settings (basic), and Exit to Main Menu."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a responsive app layout with primary navigation to Home, Quick Match, Career, Team Management, Customization, and Settings. Use shadcn-ui navigation/layout components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home screen with branding, calls to action (Quick Match/Career), and reference the generated background and logo assets. Use shadcn-ui buttons/cards. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CareerPage.tsx",
+          "operation": "create",
+          "description": "Create the Career screen entry point UI (season overview, next match, standings link) using shadcn-ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/TeamManagementPage.tsx",
+          "operation": "create",
+          "description": "Create the Team Management screen UI shell (squad list, formation selection, transfers, training) using shadcn-ui table/tabs/dialog components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CustomizationPage.tsx",
+          "operation": "create",
+          "description": "Create the Customization screen UI shell (kit colors/patterns, stadium/pitch theme) using shadcn-ui form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create the Settings screen UI (audio toggles/volume, basic gameplay toggles) using shadcn-ui controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ui/PauseMenu.tsx",
+          "operation": "modify",
+          "description": "Ensure pause menu includes Resume, Restart, Settings (basic), and Exit to Main Menu, and that all labels are in English. Use shadcn-ui menu/dialog components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire all menu screens and the match view into the app routing and ensure navigation is accessible on common viewport sizes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement offline Team Management: squad list, formations, transfers from a generated pool, training upgrades, and persistent saving.",
+      "acceptanceCriteria": [
+        "Team Management screen shows a squad with per-player stats and positions.",
+        "User can switch formation from a set of predefined formations and see positions update logically.",
+        "Transfers allow acquiring/releasing players from a pool and update budget/roster accordingly.",
+        "Training/upgrade actions modify player stats and are persisted across reloads offline."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/storage/localProfileStore.ts",
+          "operation": "create",
+          "description": "Implement offline persistence for team/career/customization data using local storage (or IndexedDB where appropriate) with versioning/migrations for future changes."
+        },
+        {
+          "path": "frontend/src/data/team/models.ts",
+          "operation": "create",
+          "description": "Define team management models (player roles/positions, stats, budget, roster, formations) and defaults with English naming."
+        },
+        {
+          "path": "frontend/src/data/team/formation.ts",
+          "operation": "create",
+          "description": "Implement predefined formations and logic that maps squad roles into logical on-pitch positions for UI and match usage."
+        },
+        {
+          "path": "frontend/src/data/team/transferMarket.ts",
+          "operation": "create",
+          "description": "Implement generated player pool creation and buy/sell actions that adjust roster and budget deterministically offline."
+        },
+        {
+          "path": "frontend/src/data/team/training.ts",
+          "operation": "create",
+          "description": "Implement training/upgrade actions that improve player stats with simple constraints and persist results offline."
+        },
+        {
+          "path": "frontend/src/pages/TeamManagementPage.tsx",
+          "operation": "modify",
+          "description": "Wire squad display, formation selection UI, transfers UI (buy/sell), and training UI, all persisted locally. Use shadcn-ui tables, dialogs, and form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/MatchView.tsx",
+          "operation": "modify",
+          "description": "Load the active squad and kit selections from offline storage to apply player attributes (e.g., speed/shot power) and visuals in matches."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement a simplified offline Career mode with a season schedule, results tracking, standings, and persistent progress.",
+      "acceptanceCriteria": [
+        "Career mode provides at least one league-style competition with multiple matches and a standings table.",
+        "Playing a match records the result and advances the schedule.",
+        "Career progress persists across reloads and remains usable offline."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/career/models.ts",
+          "operation": "create",
+          "description": "Define career/season models (teams, fixtures, results, standings) and a default league competition suitable for offline play."
+        },
+        {
+          "path": "frontend/src/data/career/scheduler.ts",
+          "operation": "create",
+          "description": "Implement league schedule generation and progression logic that advances through fixtures and updates standings."
+        },
+        {
+          "path": "frontend/src/data/career/standings.ts",
+          "operation": "create",
+          "description": "Implement standings computation (points, goal difference, goals for/against) and tie-breaking suitable for a simplified career mode."
+        },
+        {
+          "path": "frontend/src/pages/CareerPage.tsx",
+          "operation": "modify",
+          "description": "Implement Career UI (season overview, next match, fixtures list, standings table) with offline persistence. Use shadcn-ui table and tabs components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/state/matchResult.ts",
+          "operation": "create",
+          "description": "Define a match result summary shape used to record outcomes into Career mode and other offline histories."
+        },
+        {
+          "path": "frontend/src/game/MatchView.tsx",
+          "operation": "modify",
+          "description": "When launched from Career mode, record match outcomes into career progress, advance the schedule, and return to the Career screen on completion."
+        },
+        {
+          "path": "frontend/src/data/storage/localProfileStore.ts",
+          "operation": "modify",
+          "description": "Add persistence support for career progress (schedule state, results history, standings) and ensure it survives offline reloads."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add offline customization for kits and stadium/pitch presentation (colors and pattern presets), reflected in matches and persisted.",
+      "acceptanceCriteria": [
+        "Customization UI allows changing at least primary/secondary kit colors and selecting from several kit patterns.",
+        "Selected kit/stadium presentation is visible during matches.",
+        "Customization persists across reloads offline."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/customization/models.ts",
+          "operation": "create",
+          "description": "Define customization models (kit primary/secondary colors, kit pattern preset selection, stadium/pitch presentation theme) with offline defaults."
+        },
+        {
+          "path": "frontend/src/data/customization/presets.ts",
+          "operation": "create",
+          "description": "Implement a small set of kit patterns and pitch presentation presets (e.g., accent colors) mapped to generated swatch assets."
+        },
+        {
+          "path": "frontend/src/pages/CustomizationPage.tsx",
+          "operation": "modify",
+          "description": "Implement kit color pickers (primary/secondary) and pattern selection (stripes/hoops/diagonal/solid) plus simple stadium/pitch theme selection; persist changes offline. Use shadcn-ui form controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/scene/PlayerAvatar.tsx",
+          "operation": "modify",
+          "description": "Apply selected kit colors/pattern preset to player avatar materials so customization is visible during matches."
+        },
+        {
+          "path": "frontend/src/game/scene/Pitch.tsx",
+          "operation": "modify",
+          "description": "Apply selected pitch/stadium presentation options (e.g., accent colors/lighting tweaks) and ensure the grass texture remains consistent offline."
+        },
+        {
+          "path": "frontend/src/data/storage/localProfileStore.ts",
+          "operation": "modify",
+          "description": "Persist customization selections offline and load them on startup for use across menus and matches."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add offline audio (SFX, music controls, and commentary-style callouts) and wire it to gameplay events and Settings.",
+      "acceptanceCriteria": [
+        "At least three distinct SFX are triggered by gameplay events (kick, whistle/start, goal).",
+        "Settings include toggles/volume controls for music and SFX.",
+        "Commentary-style feedback appears during key events (e.g., goal scored) without requiring network access."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/audio/README.md",
+          "operation": "create",
+          "description": "Document which offline audio files are expected in this folder (kick, whistle/start, goal, background music, optional stingers) so they can be bundled as static assets."
+        },
+        {
+          "path": "frontend/src/audio/audioManager.ts",
+          "operation": "create",
+          "description": "Implement a lightweight audio manager for SFX/music playback, volume control, mute toggles, and safe behavior when audio cannot be loaded."
+        },
+        {
+          "path": "frontend/src/audio/commentary.ts",
+          "operation": "create",
+          "description": "Implement commentary-style callouts as offline text overlays (and optional audio stingers) triggered by match events (kickoff, goal, end of match)."
+        },
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "modify",
+          "description": "Add music and SFX toggles and volume sliders, persisted offline. Use shadcn-ui switches/sliders. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/MatchView.tsx",
+          "operation": "modify",
+          "description": "Wire match events (kick, whistle/start, goal) to audio manager triggers and commentary callouts; ensure behavior remains functional offline."
+        },
+        {
+          "path": "frontend/src/data/storage/localProfileStore.ts",
+          "operation": "modify",
+          "description": "Persist audio settings (music enabled, SFX enabled, volumes) offline and load them on app startup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Establish and apply a coherent soccer-themed visual UI theme (colors, typography, consistent component styling) across all screens in English.",
+      "acceptanceCriteria": [
+        "All main screens share a consistent theme (palette, typography, spacing, button styles).",
+        "Theme does not rely on default/un-styled components; screens look intentionally designed.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme tokens (palette, typography, spacing) using the existing Tailwind/shadcn-ui variable approach and apply consistent base styling across the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme configuration as needed for a consistent soccer-themed look (brand colors, spacing/typography utilities) without introducing new global stylesheet paths."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout styling (header/sidebar, navigation states, page containers) using shadcn-ui components and theme tokens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Apply the app theme consistently on the Home screen and ensure all user-facing labels are in English."
+        },
+        {
+          "path": "frontend/src/pages/QuickMatchPage.tsx",
+          "operation": "modify",
+          "description": "Apply the app theme consistently on the Quick Match screen and ensure all user-facing labels are in English."
+        },
+        {
+          "path": "frontend/src/pages/CareerPage.tsx",
+          "operation": "modify",
+          "description": "Apply the app theme consistently on the Career screen and ensure all user-facing labels are in English."
+        },
+        {
+          "path": "frontend/src/pages/TeamManagementPage.tsx",
+          "operation": "modify",
+          "description": "Apply the app theme consistently on the Team Management screen and ensure all user-facing labels are in English."
+        },
+        {
+          "path": "frontend/src/pages/CustomizationPage.tsx",
+          "operation": "modify",
+          "description": "Apply the app theme consistently on the Customization screen and ensure all user-facing labels are in English."
+        },
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "modify",
+          "description": "Apply the app theme consistently on the Settings screen and ensure all user-facing labels are in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Include the required generated static images under frontend/public/assets/generated and use them in the UI (home background/logo and at least 3 icons in navigation/buttons).",
+      "acceptanceCriteria": [
+        "All generated images exist under frontend/public/assets/generated and are referenced by the frontend without going through the backend.",
+        "Home screen shows the generated background and logo.",
+        "At least 3 generated icons are used in navigation or buttons."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/pocket-pitch-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated Pocket Pitch logo asset as a static frontend file."
+        },
+        {
+          "path": "frontend/public/assets/generated/home-stadium-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated home screen stadium background asset as a static frontend file."
+        },
+        {
+          "path": "frontend/public/assets/generated/ui-icons-set.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated flat UI icons sprite/set asset as a static frontend file."
+        },
+        {
+          "path": "frontend/public/assets/generated/pitch-grass-texture.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated seamless grass pitch texture as a static frontend file."
+        },
+        {
+          "path": "frontend/public/assets/generated/kit-patterns.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated kit pattern swatches asset as a static frontend file."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Reference and display frontend/public/assets/generated/home-stadium-bg.dim_1920x1080.png as the Home background and frontend/public/assets/generated/pocket-pitch-logo.dim_512x512.png as the Home logo/branding."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Use at least 3 icons from frontend/public/assets/generated/ui-icons-set.dim_1024x1024.png in navigation items/buttons (e.g., Home, Play, Career, Team, Customize, Settings) while keeping labels in English. Use shadcn-ui navigation components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CustomizationPage.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/kit-patterns.dim_1024x1024.png to present the pattern preset choices (stripes, hoops, diagonal, solid) in the customization UI."
+        },
+        {
+          "path": "frontend/src/game/scene/Pitch.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/pitch-grass-texture.dim_1024x1024.png in the pitch material so the match presentation uses the generated texture offline."
+        }
+      ]
+    }
+  ]
+}

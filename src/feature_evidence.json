@@ -1,0 +1,244 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-core-game-loop-for-a-browser-based-3d-soccer-match-that-supports-same-device-play-2-players-on-one-device-with-intuitive-keyboard-controls-and-a-simple-in-game-hud-score-time-pause",
+      "featureTitle": "Create the core game loop for a browser-based 3D soccer match that supports same-device play (2 players on one device) with intuitive keyboard controls and a simple in-game HUD (score, time, pause).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/game/MatchView.tsx",
+        "frontend/src/game/ui/HUD.tsx",
+        "frontend/src/game/ui/MatchEndScreen.tsx",
+        "frontend/src/game/ui/PauseMenu.tsx",
+        "frontend/src/pages/QuickMatchPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-simplified-3d-soccer-field-ball-and-player-rendering-using-three-js-via-react-three-fiber-with-smooth-camera-behavior-suitable-for-mid-range-devices",
+      "featureTitle": "Implement a simplified 3D soccer field, ball, and player rendering using Three.js via React Three Fiber, with smooth camera behavior suitable for mid-range devices.",
+      "files": [
+        "frontend/src/game/scene/Ball.tsx",
+        "frontend/src/game/scene/Goals.tsx",
+        "frontend/src/game/scene/MatchScene.tsx",
+        "frontend/src/game/scene/Pitch.tsx",
+        "frontend/src/game/scene/PlayerAvatar.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-an-ai-opponent-option-for-single-player-matches-including-adjustable-difficulty-levels-that-affect-reaction-speed-positioning-and-shooting-behavior",
+      "featureTitle": "Provide an AI opponent option for single-player matches, including adjustable difficulty levels that affect reaction speed, positioning, and shooting behavior.",
+      "files": [
+        "frontend/src/game/MatchView.tsx",
+        "frontend/src/pages/QuickMatchPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-offline-first-shell-so-the-game-can-load-and-be-playable-without-an-active-internet-connection-after-the-first-successful-load-including-caching-of-required-static-assets",
+      "featureTitle": "Build an offline-first shell so the game can load and be playable without an active internet connection after the first successful load, including caching of required static assets.",
+      "files": [
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-main-ui-menus-in-english-home-quick-match-pvp-same-device-and-vs-ai-career-team-management-customization-settings-and-an-in-game-pause-menu",
+      "featureTitle": "Create the main UI menus in English: Home, Quick Match (PvP same-device and vs AI), Career, Team Management, Customization, Settings, and an in-game pause menu.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/game/ui/PauseMenu.tsx",
+        "frontend/src/pages/CareerPage.tsx",
+        "frontend/src/pages/CustomizationPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/SettingsPage.tsx",
+        "frontend/src/pages/TeamManagementPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-team-management-features-locally-offline-squad-list-with-player-roles-basic-formations-player-transfers-buy-sell-from-a-generated-pool-training-that-improves-stats-and-persistent-saving-of-changes",
+      "featureTitle": "Implement Team Management features locally (offline): squad list with player roles, basic formations, player transfers (buy/sell from a generated pool), training that improves stats, and persistent saving of changes.",
+      "files": [
+        "frontend/src/data/storage/localProfileStore.ts",
+        "frontend/src/data/team/formation.ts",
+        "frontend/src/data/team/transferMarket.ts",
+        "frontend/src/game/MatchView.tsx",
+        "frontend/src/pages/TeamManagementPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-simplified-career-mode-with-a-season-structure-leagues-tournaments-that-schedules-matches-tracks-standings-results-and-persists-progress-offline",
+      "featureTitle": "Add a simplified Career mode with a season structure (leagues/tournaments) that schedules matches, tracks standings/results, and persists progress offline.",
+      "files": [
+        "frontend/src/data/career/scheduler.ts",
+        "frontend/src/data/storage/localProfileStore.ts",
+        "frontend/src/game/MatchView.tsx",
+        "frontend/src/pages/CareerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-customization-for-kits-and-a-simple-stadium-pitch-presentation-e-g-color-themes-kit-colors-pattern-presets-with-changes-reflected-in-matches-and-persisted-offline",
+      "featureTitle": "Add customization for kits and a simple stadium/pitch presentation (e.g., color themes, kit colors/pattern presets), with changes reflected in matches and persisted offline.",
+      "files": [
+        "frontend/src/data/customization/presets.ts",
+        "frontend/src/data/storage/localProfileStore.ts",
+        "frontend/src/game/scene/Pitch.tsx",
+        "frontend/src/game/scene/PlayerAvatar.tsx",
+        "frontend/src/pages/CustomizationPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-audio-basic-sound-effects-kick-whistle-goal-background-music-toggle-volume-and-lightweight-commentary-style-callouts-text-or-audio-stingers-suitable-for-offline-play",
+      "featureTitle": "Add audio: basic sound effects (kick, whistle, goal), background music toggle/volume, and lightweight commentary-style callouts (text or audio stingers) suitable for offline play.",
+      "files": [
+        "frontend/src/data/storage/localProfileStore.ts",
+        "frontend/src/game/MatchView.tsx",
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-a-coherent-visual-theme-for-the-entire-ui-colors-typography-component-styling-appropriate-for-a-soccer-game-and-apply-it-consistently-across-all-screens",
+      "featureTitle": "Establish a coherent visual theme for the entire UI (colors, typography, component styling) appropriate for a soccer game and apply it consistently across all screens.",
+      "files": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CareerPage.tsx",
+        "frontend/src/pages/CustomizationPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/QuickMatchPage.tsx",
+        "frontend/src/pages/SettingsPage.tsx",
+        "frontend/src/pages/TeamManagementPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-the-required-static-image-assets-in-the-frontend-stored-under-frontend-public-assets-generated-and-use-them-in-the-ui-where-appropriate-e-g-home-screen-background-logo-simple-ui-icons",
+      "featureTitle": "Generate and include the required static image assets in the frontend, stored under frontend/public/assets/generated, and use them in the UI where appropriate (e.g., home screen background, logo, simple UI icons).",
+      "files": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/game/scene/Pitch.tsx",
+        "frontend/src/pages/CustomizationPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

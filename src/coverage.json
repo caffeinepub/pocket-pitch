@@ -1,0 +1,390 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T17:54:53.884Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 12,
+    "implemented": 11,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create the core game loop for a browser-based 3D soccer match that supports same-device play (2 players on one device) with intuitive keyboard controls and a simple in-game HUD (score, time, pause).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/QuickMatchPage.tsx",
+          "frontend/src/game/MatchView.tsx",
+          "frontend/src/game/state/matchState.ts",
+          "frontend/src/game/input/keyboardControls.ts",
+          "frontend/src/game/ui/HUD.tsx",
+          "frontend/src/game/ui/MatchEndScreen.tsx",
+          "frontend/src/game/ui/PauseMenu.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/QuickMatchPage.tsx",
+          "frontend/src/game/MatchView.tsx",
+          "frontend/src/game/ui/HUD.tsx",
+          "frontend/src/game/ui/MatchEndScreen.tsx",
+          "frontend/src/game/ui/PauseMenu.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Add audio: basic sound effects (kick, whistle, goal), background music toggle/volume, and lightweight commentary-style callouts (text or audio stingers) suitable for offline play.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/audio/README.md",
+          "frontend/src/audio/audioManager.ts",
+          "frontend/src/audio/commentary.ts",
+          "frontend/src/pages/SettingsPage.tsx",
+          "frontend/src/game/MatchView.tsx",
+          "frontend/src/data/storage/localProfileStore.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SettingsPage.tsx",
+          "frontend/src/game/MatchView.tsx",
+          "frontend/src/data/storage/localProfileStore.ts"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Establish a coherent visual theme for the entire UI (colors, typography, component styling) appropriate for a soccer game and apply it consistently across all screens.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/QuickMatchPage.tsx",
+          "frontend/src/pages/CareerPage.tsx",
+          "frontend/src/pages/TeamManagementPage.tsx",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/pages/SettingsPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/QuickMatchPage.tsx",
+          "frontend/src/pages/CareerPage.tsx",
+          "frontend/src/pages/TeamManagementPage.tsx",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/pages/SettingsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Generate and include the required static image assets in the frontend, stored under frontend/public/assets/generated, and use them in the UI where appropriate (e.g., home screen background, logo, simple UI icons).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/pocket-pitch-logo.dim_512x512.png",
+          "frontend/public/assets/generated/home-stadium-bg.dim_1920x1080.png",
+          "frontend/public/assets/generated/ui-icons-set.dim_1024x1024.png",
+          "frontend/public/assets/generated/pitch-grass-texture.dim_1024x1024.png",
+          "frontend/public/assets/generated/kit-patterns.dim_1024x1024.png",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/game/scene/Pitch.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/pocket-pitch-logo.dim_512x512.png",
+          "frontend/public/assets/generated/home-stadium-bg.dim_1920x1080.png",
+          "frontend/public/assets/generated/ui-icons-set.dim_1024x1024.png",
+          "frontend/public/assets/generated/pitch-grass-texture.dim_1024x1024.png",
+          "frontend/public/assets/generated/kit-patterns.dim_1024x1024.png",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/game/scene/Pitch.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a simplified 3D soccer field, ball, and player rendering using Three.js via React Three Fiber, with smooth camera behavior suitable for mid-range devices.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/package.json",
+          "frontend/src/game/scene/MatchScene.tsx",
+          "frontend/src/game/scene/Pitch.tsx",
+          "frontend/src/game/scene/Goals.tsx",
+          "frontend/src/game/scene/PlayerAvatar.tsx",
+          "frontend/src/game/scene/Ball.tsx",
+          "frontend/src/game/camera/useMatchCamera.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/game/scene/MatchScene.tsx",
+          "frontend/src/game/scene/Pitch.tsx",
+          "frontend/src/game/scene/Goals.tsx",
+          "frontend/src/game/scene/PlayerAvatar.tsx",
+          "frontend/src/game/scene/Ball.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add basic soccer gameplay rules and physics appropriate for a simplified offline game: ball movement, collisions, shooting/passing, goal detection, and simple out-of-bounds handling.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/game/physics/physicsWorld.ts",
+          "frontend/src/game/physics/kicking.ts",
+          "frontend/src/game/rules/goalDetection.ts",
+          "frontend/src/game/rules/outOfBounds.ts",
+          "frontend/src/game/state/matchState.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Provide an AI opponent option for single-player matches, including adjustable difficulty levels that affect reaction speed, positioning, and shooting behavior.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/game/ai/types.ts",
+          "frontend/src/game/ai/aiController.ts",
+          "frontend/src/game/ai/behaviors.ts",
+          "frontend/src/pages/QuickMatchPage.tsx",
+          "frontend/src/game/MatchView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/QuickMatchPage.tsx",
+          "frontend/src/game/MatchView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Build an offline-first shell so the game can load and be playable without an active internet connection after the first successful load, including caching of required static assets.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/vite.config.ts",
+          "frontend/src/sw/registerServiceWorker.ts",
+          "frontend/src/main.tsx",
+          "frontend/public/manifest.webmanifest",
+          "frontend/src/lib/offline.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/main.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Create the main UI menus in English: Home, Quick Match (PvP same-device and vs AI), Career, Team Management, Customization, Settings, and an in-game pause menu.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/CareerPage.tsx",
+          "frontend/src/pages/TeamManagementPage.tsx",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/pages/SettingsPage.tsx",
+          "frontend/src/game/ui/PauseMenu.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/CareerPage.tsx",
+          "frontend/src/pages/TeamManagementPage.tsx",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/pages/SettingsPage.tsx",
+          "frontend/src/game/ui/PauseMenu.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement Team Management features locally (offline): squad list with player roles, basic formations, player transfers (buy/sell from a generated pool), training that improves stats, and persistent saving of changes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/storage/localProfileStore.ts",
+          "frontend/src/data/team/models.ts",
+          "frontend/src/data/team/formation.ts",
+          "frontend/src/data/team/transferMarket.ts",
+          "frontend/src/data/team/training.ts",
+          "frontend/src/pages/TeamManagementPage.tsx",
+          "frontend/src/game/MatchView.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/storage/localProfileStore.ts",
+          "frontend/src/data/team/formation.ts",
+          "frontend/src/data/team/transferMarket.ts",
+          "frontend/src/pages/TeamManagementPage.tsx",
+          "frontend/src/game/MatchView.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Add a simplified Career mode with a season structure (leagues/tournaments) that schedules matches, tracks standings/results, and persists progress offline.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/career/models.ts",
+          "frontend/src/data/career/scheduler.ts",
+          "frontend/src/data/career/standings.ts",
+          "frontend/src/pages/CareerPage.tsx",
+          "frontend/src/game/state/matchResult.ts",
+          "frontend/src/game/MatchView.tsx",
+          "frontend/src/data/storage/localProfileStore.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/career/scheduler.ts",
+          "frontend/src/pages/CareerPage.tsx",
+          "frontend/src/game/MatchView.tsx",
+          "frontend/src/data/storage/localProfileStore.ts"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Add customization for kits and a simple stadium/pitch presentation (e.g., color themes, kit colors/pattern presets), with changes reflected in matches and persisted offline.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/customization/models.ts",
+          "frontend/src/data/customization/presets.ts",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/game/scene/PlayerAvatar.tsx",
+          "frontend/src/game/scene/Pitch.tsx",
+          "frontend/src/data/storage/localProfileStore.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/customization/presets.ts",
+          "frontend/src/pages/CustomizationPage.tsx",
+          "frontend/src/game/scene/PlayerAvatar.tsx",
+          "frontend/src/game/scene/Pitch.tsx",
+          "frontend/src/data/storage/localProfileStore.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/home-stadium-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/kit-patterns.dim_1024x1024.png",
+    "frontend/public/assets/generated/pitch-grass-texture.dim_1024x1024.png",
+    "frontend/public/assets/generated/pocket-pitch-logo.dim_512x512.png",
+    "frontend/public/assets/generated/ui-icons-set.dim_1024x1024.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/data/career/scheduler.ts",
+    "frontend/src/data/customization/customizationManager.ts",
+    "frontend/src/data/customization/presets.ts",
+    "frontend/src/data/storage/localProfileStore.ts",
+    "frontend/src/data/team/formation.ts",
+    "frontend/src/data/team/teamManager.ts",
+    "frontend/src/data/team/transferMarket.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/game/MatchView.tsx",
+    "frontend/src/game/input/useKeyboardControls.ts",
+    "frontend/src/game/scene/Ball.tsx",
+    "frontend/src/game/scene/Goals.tsx",
+    "frontend/src/game/scene/MatchScene.tsx",
+    "frontend/src/game/scene/Pitch.tsx",
+    "frontend/src/game/scene/PlayerAvatar.tsx",
+    "frontend/src/game/state/useMatchState.ts",
+    "frontend/src/game/ui/HUD.tsx",
+    "frontend/src/game/ui/MatchEndScreen.tsx",
+    "frontend/src/game/ui/PauseMenu.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CareerPage.tsx",
+    "frontend/src/pages/CustomizationPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/QuickMatchPage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/TeamManagementPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
