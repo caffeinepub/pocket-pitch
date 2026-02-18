@@ -1,184 +1,39 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-17T17:54:53.880Z",
-  "summary": "Diff adds a basic app shell with TanStack Router routes, an AppLayout with navigation, localStorage-based profile storage, early Team/Career/Customization data managers, and a Three.js (R3F) match scene with HUD/end screen scaffolding. Core gameplay (controls/physics interactions), AI opponent, offline-first caching, audio, and inclusion/usage of the full required generated image asset set are not evidenced in the shown diff.",
+  "generatedAt": "2026-02-18T01:37:34.792Z",
+  "summary": "Most requested frontend gameplay/control wiring and the village-stadium visual updates appear implemented: keyboard state now exposes continuous movement/actions; MatchScene consumes both keyboard + touch inputs; PlayerAvatar applies movement, sprint, kick/pass actions; Pitch uses a new village texture; and a low-poly house environment surrounds the pitch. One notable gap is the required pitch texture asset itself not being added in the diff. There is also an unrelated backend change that is not requested and may be risky.",
   "missing_requirements": [
     {
-      "id": "REQ-1",
-      "requirement": "Core same-device (2 players) match loop with distinct keyboard controls, kickoff/scoring/timer/end screen, pause/resume, and continuous HUD.",
-      "reason": "Match scaffolding exists (HUD, pause toggle, timer, end screen), but there is no implemented player control scheme, no kickoff/restart flow after goals, and keyboard controls hook only tracks key state without applying movement/shooting. Also resetBall is a stub.",
+      "id": "REQ-26",
+      "requirement": "Provide the required seamless mixed soil-and-grass pitch texture asset (pitch-village-texture.dim_1024x1024.png) so the new village pitch material can actually load at runtime.",
+      "reason": "Pitch.tsx was updated to load the texture from /assets/generated/pitch-village-texture.dim_1024x1024.png, but the diff does not show the image file being added to the repository. Without the asset, the pitch will likely fail to render as intended (and could cause runtime errors depending on loader behavior).",
       "evidence": [
-        "frontend/src/game/input/useKeyboardControls.ts",
-        "frontend/src/game/state/useMatchState.ts",
-        "frontend/src/game/scene/MatchScene.tsx",
-        "frontend/src/game/MatchView.tsx"
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "requirement": "Render simplified 3D pitch/goals/ball/players using Three.js via React Three Fiber with smooth camera behavior and stable performance.",
-      "reason": "R3F scene elements and a lerped camera follow are present, but performance/stability aspects aren’t verifiable from the diff; also player avatars are static physics bodies with no gameplay-driven movement shown.",
-      "evidence": [
-        "frontend/src/game/MatchView.tsx",
-        "frontend/src/game/scene/MatchScene.tsx",
-        "frontend/src/game/scene/Pitch.tsx",
-        "frontend/src/game/scene/Goals.tsx",
-        "frontend/src/game/scene/Ball.tsx",
-        "frontend/src/game/scene/PlayerAvatar.tsx"
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "requirement": "Basic soccer rules/physics: ball movement via kicks/shots, consistent collisions, reliable goal detection with kickoff reset, and out-of-bounds handling/reset.",
-      "reason": "Goal detection is a simple Z-threshold on ball position and does not show a restart-from-kickoff flow. No kicking/shooting/passing implementation exists. Out-of-bounds calls resetBall but resetBall is unimplemented.",
-      "evidence": [
-        "frontend/src/game/scene/MatchScene.tsx",
-        "frontend/src/game/state/useMatchState.ts"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "requirement": "AI opponent option with at least 3 difficulty levels affecting behavior; selectable in match setup.",
-      "reason": "No AI logic or difficulty-based behavior is present in the shown diff; match config supports difficulty fields in storage, but no AI control code is evidenced.",
-      "evidence": [
-        "frontend/src/data/storage/localProfileStore.ts",
-        "frontend/src/game/MatchView.tsx"
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "requirement": "Offline-first shell with caching of required static assets so the game is playable offline after first load.",
-      "reason": "No service worker, cache manifest, or other static-asset caching implementation is shown in the diff; only localStorage persistence is present (not equivalent to offline asset caching).",
-      "evidence": [
-        "frontend/src/data/storage/localProfileStore.ts"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "requirement": "Main UI menus in English: Home, Quick Match, Career, Team Management, Customization, Settings, plus an in-game pause menu with Resume/Restart/Settings/Exit.",
-      "reason": "Routes/nav labels for main sections exist, but the actual pages and the pause menu contents (including Settings within pause) are not evidenced in the shown diff (PauseMenu is referenced but its implementation isn’t shown).",
-      "evidence": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/AppLayout.tsx",
-        "frontend/src/game/MatchView.tsx"
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "requirement": "Offline Team Management: squad list w/ roles/stats, formations, transfers, training, and persistent saving.",
-      "reason": "Data-layer team manager exists (formation change, train, buy/sell) and uses localStorage, but no Team Management UI/position updates are evidenced in the shown diff.",
-      "evidence": [
-        "frontend/src/data/team/teamManager.ts",
-        "frontend/src/data/team/formation.ts",
-        "frontend/src/data/team/transferMarket.ts",
-        "frontend/src/data/storage/localProfileStore.ts"
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "requirement": "Career mode with season schedule, standings/results tracking, and offline persistence.",
-      "reason": "Scheduler/standings data logic and localStorage persistence are present, but no Career UI (fixtures list/standings table) and no flow to start/advance matches is evidenced (playCareerMatch is a stub).",
-      "evidence": [
-        "frontend/src/data/career/scheduler.ts",
-        "frontend/src/data/storage/localProfileStore.ts",
-        "frontend/src/game/MatchView.tsx"
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "requirement": "Customization UI for kit colors/pattern presets and pitch/stadium presentation; changes reflected in matches and persisted offline.",
-      "reason": "Customization data manager and presets exist and match scene reads customization for kit colors/pattern and pitch theme; however, no Customization UI is evidenced in the shown diff.",
-      "evidence": [
-        "frontend/src/data/customization/customizationManager.ts",
-        "frontend/src/data/customization/presets.ts",
-        "frontend/src/game/scene/MatchScene.tsx"
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "requirement": "Offline audio: SFX (kick/whistle/goal), music toggle/volume, and commentary-style callouts.",
-      "reason": "Audio settings storage exists, but there is no playback implementation, no SFX triggers, no music system, and no commentary/callouts evidenced.",
-      "evidence": [
-        "frontend/src/data/storage/localProfileStore.ts",
-        "frontend/src/game/MatchView.tsx",
-        "frontend/src/game/scene/MatchScene.tsx"
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "requirement": "Coherent visual theme applied consistently across screens; all user-facing text in English.",
-      "reason": "Some theming/layout classes exist (AppLayout/HUD), but full cross-screen consistency can’t be verified from the shown diff. Additionally, there is non-text UI content ('Built with ❤️') which is not strictly English text-only.",
-      "evidence": [
-        "frontend/src/components/AppLayout.tsx",
-        "frontend/src/game/ui/HUD.tsx"
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "requirement": "Include required generated images under frontend/public/assets/generated and use them (home background+logo; at least 3 icons).",
-      "reason": "The UI references a generated logo and grass texture, but the diff does not show the images being added under frontend/public/assets/generated, does not show home background usage, and uses Lucide icons rather than generated icon assets (no evidence of 3 generated icons used).",
-      "evidence": [
-        "frontend/src/components/AppLayout.tsx",
         "frontend/src/game/scene/Pitch.tsx"
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "Footer includes external referral link to caffeine.ai and a heart symbol in the UI.",
-      "reason": "Not requested in the BuildRequest and introduces extra branding/promotion UI content.",
-      "evidence": [
-        "frontend/src/components/AppLayout.tsx"
-      ]
-    },
-    {
-      "description": "Added a backend Motoko actor (empty).",
-      "reason": "BuildRequest does not require a backend for the described features; adding an unused backend actor is not requested (though it does not violate the single-actor constraint).",
+      "description": "Backend main.mo replaced/rewritten to only include blob-storage/MixinStorage.",
+      "reason": "The BuildRequest is focused on frontend match controls and visuals; it does not request changing backend behavior or adding blob storage. This change may also conflict with the constraint to keep Motoko logic in backend/main.mo (it appears to remove existing logic rather than extend it) and could be a source of build/run failures.",
       "evidence": [
         "backend/main.mo"
       ]
     }
   ],
-  "confidence": 0.72,
+  "confidence": 0.66,
   "changed_files": [
-    "all_files_summary.json",
     "backend/main.mo",
     "frontend-file-summaries.txt",
-    "frontend/index.css",
-    "frontend/index.html",
-    "frontend/src/App.tsx",
-    "frontend/src/components/AppLayout.tsx",
-    "frontend/src/data/career/scheduler.ts",
-    "frontend/src/data/customization/customizationManager.ts",
-    "frontend/src/data/customization/presets.ts",
-    "frontend/src/data/storage/localProfileStore.ts",
-    "frontend/src/data/team/formation.ts",
-    "frontend/src/data/team/teamManager.ts",
-    "frontend/src/data/team/transferMarket.ts",
     "frontend/src/game/MatchView.tsx",
     "frontend/src/game/input/useKeyboardControls.ts",
-    "frontend/src/game/scene/Ball.tsx",
-    "frontend/src/game/scene/Goals.tsx",
+    "frontend/src/game/scene/HumanoidPlayerModel.tsx",
     "frontend/src/game/scene/MatchScene.tsx",
     "frontend/src/game/scene/Pitch.tsx",
     "frontend/src/game/scene/PlayerAvatar.tsx",
-    "frontend/src/game/state/useMatchState.ts",
-    "frontend/src/game/ui/HUD.tsx",
-    "frontend/src/game/ui/MatchEndScreen.tsx",
-    "frontend/src/game/ui/PauseMenu.tsx",
-    "frontend/src/hooks/useActor.ts",
-    "frontend/src/hooks/useInternetIdentity.ts",
-    "frontend/src/index.css",
-    "frontend/src/lib/utils.ts",
-    "frontend/src/main.tsx",
-    "frontend/src/pages/CareerPage.tsx",
-    "frontend/src/pages/CustomizationPage.tsx",
-    "frontend/src/pages/HomePage.tsx",
-    "frontend/src/pages/QuickMatchPage.tsx",
-    "frontend/src/pages/SettingsPage.tsx",
-    "frontend/src/pages/TeamManagementPage.tsx",
-    "frontend/tailwind.config.js",
+    "frontend/src/game/scene/VillageStadium.tsx",
+    "frontend/src/game/ui/TouchControls.tsx",
     "project_state.json"
   ]
 }

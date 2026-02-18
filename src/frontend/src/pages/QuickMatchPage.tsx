@@ -15,10 +15,17 @@ export default function QuickMatchPage() {
   const [matchLength, setMatchLength] = useState<'3' | '5' | '10'>('5');
 
   const handleStartMatch = () => {
+    const length = parseInt(matchLength);
+    
+    if (!length || length <= 0) {
+      console.error('Invalid match length');
+      return;
+    }
+
     setMatchConfig({
       mode,
       difficulty: mode === 'ai' ? difficulty : undefined,
-      matchLength: parseInt(matchLength),
+      matchLength: length,
       source: 'quick-match',
     });
     navigate({ to: '/match' });

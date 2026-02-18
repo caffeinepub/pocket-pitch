@@ -1,15 +1,23 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
-  "summary": "Browser-based 3D same-device soccer game (Dream League Soccer-inspired) with offline-first gameplay, simplified scope for Three.js, featuring AI matches, basic team management, career/tournaments, customization, and smooth mid-range performance.",
+  "projectStateVersion": 9,
+  "summary": "Browser-based 3D offline-first soccer game (Pocket Pitch) inspired by Dream League Soccer, featuring same-device play and vs AI, with mobile touch joystick + A/B/C controls, realistic human player models (not necessarily high-quality), a mixed soil/grass \"village ground\" pitch surrounded by simple low-poly houses, a static glowing futuristic neon UI theme, and forced landscape orientation across all screens.",
   "architectural_notes": [
     "Target platform: browser-based web app using React + Three.js (not native mobile).",
     "Multiplayer requirement changed to same-device (no local Wi‑Fi/Bluetooth).",
-    "Offline-first: core gameplay should work without internet access."
+    "Offline-first: core gameplay should work without internet access.",
+    "Support mobile touch-only controls (virtual joystick + A/B/C buttons).",
+    "All screens/menus must be locked to landscape orientation.",
+    "Environment art direction: mixed soil/grass village-ground pitch with simple low-poly houses surrounding the whole field (performance-friendly).",
+    "Player art direction adjustment: prioritize realistic human player models for all teams even if lower quality, over high-detail models."
   ],
-  "known_issues": [],
-  "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Soccer game logo in a modern sporty style (pocket-pitch-logo.dim_512x512.png)\n- Stadium/pitch themed home screen background illustration (home-stadium-bg.dim_1920x1080.png)\n- Set of 6 flat UI icons (home, play, career, team, customize, settings) in a consistent style (ui-icons-set.dim_1024x1024.png)\n- Seamless grass pitch texture (pitch-grass-texture.dim_1024x1024.png)\n- Set of 4 simple kit pattern swatches (stripes, hoops, diagonal, solid) (kit-patterns.dim_1024x1024.png)",
+  "known_issues": [
+    "Game not playing (match does not start / gameplay not running as expected).",
+    "Players are not moving / gameplay input not driving player movement (touch joystick + A/B/C controls not working as intended).",
+    "App generation/build failed (update did not go through)."
+  ],
+  "isFixRequest": true,
+  "imageRequirements": "## Required Images\n- Seamless mixed soil-and-grass pitch texture (pitch-village-texture.dim_1024x1024.png)",
   "existing_features": [
     {
       "id": "feature-create-the-core-game-loop-for-a-browser-based-3d-soccer-match-that-supports-same-device-play-2-players-on-one-device-with-intuitive-keyboard-controls-and-a-simple-in-game-hud-score-time-pause",
@@ -98,6 +106,128 @@
         "REQ-12"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-fix-the-issue-where-the-match-gameplay-does-not-start-game-not-playing-by-ensuring-a-quick-match-reliably-navigates-into-an-active-match-and-renders-gameplay-instead-of-a-blank-idle-state",
+      "title": "Fix the issue where the match/gameplay does not start (“game not playing”) by ensuring a Quick Match reliably navigates into an active match and renders gameplay instead of a blank/idle state.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-mobile-touch-only-on-screen-controls-for-gameplay-a-virtual-joystick-movement-plus-three-action-buttons-labeled-a-b-and-c-inspired-by-dream-league-soccer",
+      "title": "Add mobile touch-only on-screen controls for gameplay: a virtual joystick (movement) plus three action buttons labeled A, B, and C, inspired by Dream League Soccer.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-stick-cylinder-player-visuals-with-high-detail-3d-human-player-models-dream-league-soccer-like-direction-while-keeping-gameplay-functional",
+      "title": "Replace the current stick/cylinder player visuals with high-detail 3D human player models (Dream League Soccer-like direction) while keeping gameplay functional.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-futuristic-holographic-neon-ui-style-vibrant-blue-pink-sleek-neon-outlines-dark-circuit-pattern-background-high-tech-holographic-look-to-the-in-game-hud-and-the-new-on-screen-controls-with-glowing-colors-but-absolutely-no-motion-animation-of-icons-widgets",
+      "title": "Apply a futuristic holographic neon UI style (vibrant blue/pink, sleek neon outlines, dark circuit-pattern background, high-tech/holographic look) to the in-game HUD and the new on-screen controls, with glowing colors but absolutely no motion/animation of icons/widgets.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-force-landscape-orientation-for-the-entire-game-and-all-menus-with-a-safe-landscape-layout-including-the-home-page-and-provide-a-clear-rotate-your-device-blocking-overlay-when-the-device-is-in-portrait-orientation",
+      "title": "Force landscape orientation for the entire game and all menus, with a safe landscape layout (including the home page), and provide a clear “rotate your device” blocking overlay when the device is in portrait orientation.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-gameplay-so-players-reliably-move-during-a-match-by-wiring-the-existing-touch-joystick-input-and-existing-keyboard-input-where-applicable-into-the-in-match-player-movement-logic-ensuring-the-match-is-not-stuck-in-a-state-where-players-do-not-move",
+      "title": "Fix gameplay so players reliably move during a match by wiring the existing touch joystick input (and existing keyboard input where applicable) into the in-match player movement logic, ensuring the match is not stuck in a state where players do not move.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-existing-on-screen-action-buttons-a-b-and-c-control-player-actions-during-gameplay-mapping-each-button-press-release-to-an-in-game-action-and-ensuring-presses-have-a-visible-effect-in-match",
+      "title": "Make the existing on-screen action buttons A, B, and C control player actions during gameplay, mapping each button press/release to an in-game action and ensuring presses have a visible effect in-match.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-in-scene-player-visuals-with-realistic-human-player-models-realistic-human-appearance-even-if-lower-quality-for-all-players-on-both-teams",
+      "title": "Replace the current in-scene player visuals with realistic human player models (realistic human appearance even if lower quality) for all players on both teams.",
+      "reqIds": [
+        "REQ-20",
+        "REQ-28"
+      ],
+      "version": 2
+    },
+    {
+      "id": "feature-update-the-pitch-field-to-a-village-ground-look-that-is-a-mix-of-soil-and-grass-not-full-grass-replacing-the-current-all-grass-appearance",
+      "title": "Update the pitch/field to a \"village ground\" look that is a mix of soil and grass (not full grass), replacing the current all-grass appearance.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-simplest-possible-low-poly-poor-people-s-houses-environment-surrounding-the-whole-pitch-all-sides-to-create-a-village-stadium-feel-while-keeping-performance-suitable-for-mid-range-devices",
+      "title": "Add the simplest possible low-poly \"poor people's houses\" environment surrounding the whole pitch (all sides) to create a village stadium feel, while keeping performance suitable for mid-range devices.",
+      "reqIds": [
+        "REQ-22",
+        "REQ-27"
+      ],
+      "version": 2
+    },
+    {
+      "id": "feature-fix-match-gameplay-so-players-reliably-move-during-a-match-by-wiring-the-existing-touch-joystick-input-from-frontend-src-game-input-usetouchcontrols-ts-and-frontend-src-game-ui-touchcontrols-tsx-into-the-in-match-player-movement-logic-frontend-src-game-scene-matchscene-tsx-frontend-src-game-scene-playeravatar-tsx",
+      "title": "Fix match gameplay so players reliably move during a match by wiring the existing touch joystick input (from frontend/src/game/input/useTouchControls.ts and frontend/src/game/ui/TouchControls.tsx) into the in-match player movement logic (frontend/src/game/scene/MatchScene.tsx + frontend/src/game/scene/PlayerAvatar.tsx).",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-match-gameplay-so-keyboard-controls-same-device-pvp-actually-drive-player-movement-by-updating-the-keyboard-input-hook-to-expose-current-input-state-and-consuming-it-in-match-movement-logic",
+      "title": "Fix match gameplay so keyboard controls (same-device PvP) actually drive player movement by updating the keyboard input hook to expose current input state and consuming it in match movement logic.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-existing-on-screen-action-buttons-a-b-and-c-control-player-actions-during-gameplay-by-mapping-each-button-press-release-to-an-in-game-action-and-ensuring-presses-have-a-visible-effect-in-match",
+      "title": "Make the existing on-screen action buttons A, B, and C control player actions during gameplay by mapping each button press/release to an in-game action and ensuring presses have a visible effect in-match.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-pitch-field-visuals-to-a-village-ground-look-that-is-a-mix-of-soil-and-grass-not-full-grass-replacing-the-current-all-grass-appearance-in-frontend-src-game-scene-pitch-tsx",
+      "title": "Update the pitch/field visuals to a \"village ground\" look that is a mix of soil and grass (not full grass), replacing the current all-grass appearance in frontend/src/game/scene/Pitch.tsx.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-resolve-the-build-update-did-not-go-through-failure-by-ensuring-the-project-compiles-and-runs-end-to-end-with-the-above-gameplay-and-visual-updates-applied",
+      "title": "Resolve the “build/update did not go through” failure by ensuring the project compiles and runs end-to-end with the above gameplay and visual updates applied.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -113,6 +243,36 @@
       "reqIds": [
         "REQ-3"
       ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add mobile touch-only on-screen controls: virtual joystick plus A/B/C action buttons styled like Dream League Soccer.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Upgrade player visuals from stick figures to high-detail realistic 3D human character models (Dream League Soccer-like quality).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Apply a futuristic holographic neon UI theme (blue/pink, sleek neon outlines, dark circuit-pattern background) while keeping UI elements static (no motion/animation) but still glowing.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Force landscape orientation for the entire game and all menus (home page included), ensuring a safe landscape layout/lock.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Change the stadium environment to a village ground: mixed soil + grass pitch surface with simple low-poly poor houses surrounding the entire pitch.",
+      "reqIds": [],
       "status": "pending"
     }
   ],

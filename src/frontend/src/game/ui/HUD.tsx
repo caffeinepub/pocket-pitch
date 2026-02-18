@@ -14,30 +14,30 @@ export default function HUD({ homeScore, awayScore, timeRemaining, isPaused }: H
   return (
     <div className="absolute top-0 left-0 right-0 p-4 pointer-events-none">
       <div className="container max-w-4xl mx-auto">
-        <div className="bg-black/60 backdrop-blur-sm rounded-lg p-4 flex items-center justify-between">
+        <div className="neon-panel p-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="text-white">
-              <div className="text-xs text-white/70 mb-1">Home</div>
-              <div className="text-3xl font-bold">{homeScore}</div>
+              <div className="text-xs text-neon-blue mb-1">Home</div>
+              <div className="text-3xl font-bold neon-text-glow">{homeScore}</div>
             </div>
-            <div className="text-white/50 text-2xl">-</div>
+            <div className="text-neon-pink text-2xl">-</div>
             <div className="text-white">
-              <div className="text-xs text-white/70 mb-1">Away</div>
-              <div className="text-3xl font-bold">{awayScore}</div>
+              <div className="text-xs text-neon-blue mb-1">Away</div>
+              <div className="text-3xl font-bold neon-text-glow">{awayScore}</div>
             </div>
           </div>
 
           <div className="flex items-center gap-3 text-white">
-            <Clock className="h-5 w-5" />
-            <div className="text-2xl font-mono">
+            <Clock className="h-5 w-5 text-neon-blue" />
+            <div className="text-2xl font-mono neon-text-glow">
               {minutes}:{seconds.toString().padStart(2, '0')}
             </div>
           </div>
 
           {isPaused && (
-            <div className="flex items-center gap-2 text-yellow-400">
+            <div className="flex items-center gap-2 text-neon-pink">
               <Pause className="h-5 w-5" />
-              <span className="font-semibold">PAUSED</span>
+              <span className="font-semibold neon-text-glow">PAUSED</span>
             </div>
           )}
         </div>

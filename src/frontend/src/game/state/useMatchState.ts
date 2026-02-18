@@ -20,7 +20,7 @@ export function useMatchState(matchLengthMinutes: number) {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    if (matchState.status === 'playing') {
+    if (matchState.status === 'playing' && matchState.timeRemaining > 0) {
       timerRef.current = setInterval(() => {
         setMatchState((prev) => {
           const newTime = prev.timeRemaining - 1;
@@ -42,14 +42,15 @@ export function useMatchState(matchLengthMinutes: number) {
         clearInterval(timerRef.current);
       }
     };
-  }, [matchState.status]);
+  }, [matchState.status, matchState.timeRemaining]);
 
   const startMatch = () => {
+    const initialTime = matchLengthMinutes * 60;
     setMatchState({
       status: 'playing',
       homeScore: 0,
       awayScore: 0,
-      timeRemaining: matchLengthMinutes * 60,
+      timeRemaining: initialTime > 0 ? initialTime : 300,
     });
   };
 

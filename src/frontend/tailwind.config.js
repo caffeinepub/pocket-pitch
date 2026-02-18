@@ -55,7 +55,10 @@ export default {
                     3: 'oklch(var(--chart-3))',
                     4: 'oklch(var(--chart-4))',
                     5: 'oklch(var(--chart-5))'
-                }
+                },
+                'neon-blue': 'oklch(var(--neon-blue))',
+                'neon-pink': 'oklch(var(--neon-pink))',
+                'neon-cyan': 'oklch(var(--neon-cyan))',
             },
             borderRadius: {
                 lg: 'var(--radius)',

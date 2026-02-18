@@ -1,19 +1,15 @@
 # Specification
 
 ## Summary
-**Goal:** Build an offline-first, browser-based 3D soccer game with same-device play (PvP) and an optional AI opponent, plus core menus and local persistent modes (team management, career, customization).
+**Goal:** Make match controls responsive (touch + keyboard) and update the match presentation to a village-style stadium with improved pitch, environment, and player visuals.
 
 **Planned changes:**
-- Implement the core 3D match loop: kickoff, timer, scoring, end-of-match flow, pause/resume, and an in-game HUD (score/time/pause).
-- Add Three.js (React Three Fiber) rendering for a simplified pitch, goals, ball, and player avatars with a smooth gameplay camera tuned for mid-range devices.
-- Implement simplified soccer physics/rules: movement, collisions, kick/shoot/pass behavior, goal detection, and out-of-bounds resets.
-- Add match setup for same-device PvP and Human vs AI, with at least 3 AI difficulty levels affecting reaction/positioning/shooting.
-- Create English UI screens: Home, Quick Match, Career, Team Management, Customization, Settings, and in-game pause menu.
-- Implement offline local persistence for Team Management (squad, roles, formations, transfers, training/upgrades) and Career mode (schedule, results, standings).
-- Implement customization for kits and basic stadium/pitch presentation (themes/colors/pattern presets) with persistence and match-time reflection.
-- Add offline audio: SFX (kick/whistle/goal), music and SFX toggles/volume, and lightweight commentary-style callouts.
-- Add an offline-first shell that caches required static assets so the app loads and is playable offline after the first successful load.
-- Establish a consistent soccer-themed UI visual style (colors/typography/components) across all screens.
-- Generate and include required static image assets under `frontend/public/assets/generated` and reference them in the UI.
+- Wire the existing touch joystick input into in-match player movement so the controlled player moves continuously while held and stops quickly on release, and ensure movement is disabled while paused/end screen.
+- Update keyboard controls (same-device PvP) so current input state drives in-match player movement, and disable keyboard movement while paused/end screen.
+- Map on-screen action buttons A, B, and C to distinct in-match actions with visible effects, including proper press/release handling, and disable actions while paused/end screen.
+- Replace the pitch/field surface visuals with a village-ground look (mixed soil + patchy grass) while keeping field markings visible.
+- Add simple low-poly “poor people’s houses” around all sides of the pitch to create a village stadium feel, without affecting ball/player physics and keeping performance reasonable.
+- Replace current in-scene player visuals with realistic human player models for all players on both teams.
+- Ensure the project compiles and runs end-to-end with these gameplay and visual updates applied (frontend + backend).
 
-**User-visible outcome:** Users can open Pocket Pitch, configure and play a simplified 3D soccer match (2 players on one device or vs AI) with HUD and pause, navigate core menus, manage a team and career season with saved progress offline, customize kits/stadium presentation, and experience basic audio—after first load the app remains playable without internet.
+**User-visible outcome:** In a Quick Match, players move reliably via the on-screen joystick (touch) or keyboard (PvP), A/B/C trigger visible in-match actions, and the match is presented in a village stadium with a mixed soil/grass pitch, surrounding low-poly houses, and realistic-looking human player avatars.
